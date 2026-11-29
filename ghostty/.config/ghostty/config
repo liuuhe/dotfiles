@@ -12,5 +12,7 @@ cursor-style-blink = false
 
 keybind = super+h=previous_tab
 keybind = super+l=next_tab
+keybind = ctrl+h=csi:D
+keybind = ctrl+l=csi:C
 
 theme = One Half Dark
