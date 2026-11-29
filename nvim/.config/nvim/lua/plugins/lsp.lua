@@ -21,6 +21,7 @@ require("mason-tool-installer").setup({
     "rust_analyzer", -- rust lsp
     "lua_ls", -- lua lsp
     "stylua", -- lua formatter
+    "gopls", -- go lsp
     "basedpyright", -- python lsp
     "ruff", -- python formatter
     "jsonls", -- json lsp
