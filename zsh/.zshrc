@@ -33,6 +33,8 @@ fi
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
+alias ll='ls -l'
+alias la='ls -la'
 
 # brew alias
 alias bu="brew update && brew upgrade -y && brew cleanup"
