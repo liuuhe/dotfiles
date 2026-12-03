@@ -16,8 +16,8 @@ vim.schedule(function()
 
   cmp.setup({
     completion = {
-      documentation = {
-        auto_show = true,
+      menu = {
+        auto_show_delay_ms = 500,
       },
     },
     sources = {
@@ -30,10 +30,6 @@ vim.schedule(function()
           auto_show = true,
         },
       },
-    },
-    keymap = {
-      ["<C-j>"] = { "select_next" },
-      ["<C-k>"] = { "select_prev" },
     },
   })
 end)
