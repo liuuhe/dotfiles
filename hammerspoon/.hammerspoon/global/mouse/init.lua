@@ -1,6 +1,6 @@
 local M = {}
 
-local scrollAmount = 48 -- Fixed vertical amount per mouse scroll event.
+local scrollAmount = 64 -- Fixed vertical amount per mouse scroll event.
 local executable = os.getenv("HOME") .. "/Library/Application Support/Hammerspoon/MouseScroll"
 local log = hs.logger.new("mouse", "info")
 local helper
