@@ -335,13 +335,13 @@ for _, binding in ipairs({
 	{ key = "s", action = M.screen },
 }) do
 	M.hotkeys[#M.hotkeys + 1] = {
-		mods = { "ctrl" },
+		mods = { "alt" },
 		key = binding.key,
 		action = function()
 			binding.action(false)
 		end,
 	}
-	M.hotkeys[#M.hotkeys + 1] = { mods = { "ctrl", "shift" }, key = binding.key, action = binding.action }
+	M.hotkeys[#M.hotkeys + 1] = { mods = { "alt", "shift" }, key = binding.key, action = binding.action }
 end
 
 return M
