@@ -1,14 +1,3 @@
-# Make Homebrew available even before a new machine has a .zprofile.
-if ! command -v brew &> /dev/null; then
-  for brew_path in /opt/homebrew/bin/brew /usr/local/bin/brew; do
-    if [[ -x "$brew_path" ]]; then
-      eval "$("$brew_path" shellenv)"
-      break
-    fi
-  done
-  unset brew_path
-fi
-
 export MANPAGER="nvim +Man!"
 export EDITOR="nvim"
 
@@ -35,9 +24,6 @@ alias ...='cd ../..'
 alias ....='cd ../../..'
 alias ll='ls -l'
 alias la='ls -la'
-
-# brew alias
-alias bu="brew update && brew upgrade -y && brew cleanup"
 
 # yazi
 function y() {
