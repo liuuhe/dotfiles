@@ -1,7 +1,9 @@
+zmodload zsh/zprof
 export MANPAGER="nvim +Man!"
 export EDITOR="nvim"
 
-autoload -Uz compinit && compinit
+autoload -Uz compinit
+compinit -C
 
 # Load zoxide
 if command -v zoxide &> /dev/null; then
@@ -50,3 +52,4 @@ fi
 if command -v starship &> /dev/null; then
   eval "$(starship init zsh)"
 fi
+zprof
