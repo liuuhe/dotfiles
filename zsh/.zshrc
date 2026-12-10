@@ -1,4 +1,3 @@
-zmodload zsh/zprof
 export MANPAGER="nvim +Man!"
 export EDITOR="nvim"
 
@@ -52,4 +51,3 @@ fi
 if command -v starship &> /dev/null; then
   eval "$(starship init zsh)"
 fi
-zprof
