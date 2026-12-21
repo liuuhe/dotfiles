@@ -79,8 +79,6 @@ cask "ghostty"
 cask "hammerspoon"
 # Web browser
 cask "librewolf"
-# Customise mouse behavior
-cask "linearmouse"
 # Open-source cross-platform alternative to AirDrop
 cask "localsend"
 # File system integration
