@@ -3,7 +3,7 @@ local modules = {
 	"global.rime",
 	"global.screenshot",
 	"global.system",
-	"apps.chrome",
+	"apps.ungoogled-chromium",
 	"apps.skim",
 }
 

@@ -13,7 +13,7 @@ local function selectMenu(menuPath)
 end
 
 return {
-	bundleID = "com.google.Chrome",
+	bundleID = "io.ungoogled-software.ungoogled-chromium",
 	hotkeys = {
 		{
 			mods = { "cmd" },
