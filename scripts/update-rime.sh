@@ -3,10 +3,14 @@ set -euo pipefail
 
 rime_dir="$HOME/Library/Rime"
 state_dir="$HOME/Library/Caches/rime-wanxiang"
+package=rime-wanxiang-pure.zip
+schema=wanxiang_pure.schema.yaml
+model=wanxiang-lts-zh-hans.gram
 mkdir -p "$rime_dir" "$state_dir"
 
-# A successful check, including one with no updates, starts the next week.
-if [[ "${1:-}" == --if-due && -f "$state_dir/last-check" ]]; then
+# A successful check for the current package starts the next week.
+if [[ "${1:-}" == --if-due && -f "$state_dir/last-check" &&
+      -f "$state_dir/$package.sha256" && -s "$rime_dir/$schema" ]]; then
   last_check="$(stat -f %m "$state_dir/last-check")"
   if (( $(date +%s) - last_check < 604800 )); then
     exit 0
@@ -74,22 +78,22 @@ fetch_asset() {
   return 1
 }
 
-lite=rime-wanxiang-lite.zip
-model=wanxiang-lts-zh-hans.gram
 fetch_asset https://api.github.com/repos/amzxyz/rime-wanxiang/releases/latest \
-  "$lite" wanxiang_lite.schema.yaml
+  "$package" "$schema"
 fetch_asset https://api.github.com/repos/amzxyz/RIME-LMDG/releases/tags/LTS \
   "$model" "$model"
 
 # Finish both downloads before changing the installed configuration.
 changed=false
-if [[ -f "$work_dir/$lite" ]]; then
-  unzip -q "$work_dir/$lite" -d "$work_dir/lite"
-  test -s "$work_dir/lite/wanxiang_lite.schema.yaml"
+if [[ -f "$work_dir/$package" ]]; then
+  unzip -q "$work_dir/$package" -d "$work_dir/package"
+  test -s "$work_dir/package/$schema"
   rsync -ac --exclude='*.custom.yaml' --exclude='*.userdb*' \
-    --exclude='/custom_phrase.dict.yaml' "$work_dir/lite/" "$rime_dir/"
-  if [[ ! -e "$rime_dir/custom_phrase.dict.yaml" && -f "$work_dir/lite/custom_phrase.dict.yaml" ]]; then
-    cp "$work_dir/lite/custom_phrase.dict.yaml" "$rime_dir/"
+    --exclude='/custom_phrase.dict.yaml' --exclude='/custom_phrase.txt' \
+    "$work_dir/package/" "$rime_dir/"
+  if [[ ! -e "$rime_dir/custom_phrase.txt" && ! -L "$rime_dir/custom_phrase.txt" &&
+        -f "$work_dir/package/custom_phrase.txt" ]]; then
+    cp "$work_dir/package/custom_phrase.txt" "$rime_dir/"
   fi
   changed=true
 fi
@@ -107,5 +111,5 @@ if "$changed"; then
 else
   printf 'Rime is up to date.\n'
 fi
-mv -f "$work_dir/$lite.sha256" "$work_dir/$model.sha256" "$state_dir/"
+mv -f "$work_dir/$package.sha256" "$work_dir/$model.sha256" "$state_dir/"
 touch "$state_dir/last-check"
