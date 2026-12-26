@@ -64,3 +64,17 @@ vim.api.nvim_create_autocmd("FileType", {
     end
   end,
 })
+
+vim.api.nvim_create_autocmd("PackChanged", {
+  group = vim.api.nvim_create_augroup("treesitter_update", { clear = true }),
+  callback = function(ev)
+    if ev.data.spec.name ~= "nvim-treesitter" or ev.data.kind ~= "update" then
+      return
+    end
+
+    if not ev.data.active then
+      vim.cmd.packadd("nvim-treesitter")
+    end
+    vim.cmd.TSUpdate()
+  end,
+})
